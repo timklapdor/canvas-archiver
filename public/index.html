@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas Screenshot Tools</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Canvas Screenshot Tools</h1>
+    <p>Capture Canvas pages, embeds and all, as PNG files.</p>
+  </header>
+
+  <!-- Setup -->
+  <section id="setup" class="card">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="course" role="tab">Whole courses</button>
+      <button class="tab" data-tab="pages" role="tab">Page list</button>
+      <button class="tab" data-tab="local" role="tab">Local HTML</button>
+    </div>
+
+    <div class="panel active" id="panel-course">
+      <label>Canvas URL<input id="canvasUrl" type="url" placeholder="https://myuni.adelaide.edu.au"></label>
+      <label>API token<input id="apiToken" type="password" autocomplete="off"></label>
+      <p class="hint" id="tokenHint">Create one in Canvas under Account, Settings, New access token.</p>
+      <label>Course IDs <span class="muted">one per line</span><textarea id="courseIds" rows="5" placeholder="86391&#10;86610"></textarea></label>
+      <fieldset>
+        <legend>Include</legend>
+        <label class="check"><input type="checkbox" id="incPages" checked> Pages</label>
+        <label class="check"><input type="checkbox" id="incModules" checked> Module items</label>
+        <label class="check"><input type="checkbox" id="incAssignments" checked> Assignments</label>
+        <label class="check"><input type="checkbox" id="incDiscussions" checked> Discussions</label>
+        <label class="check"><input type="checkbox" id="incQuizzes" checked> Quizzes</label>
+      </fieldset>
+      <button class="primary" data-start="course">Start capture</button>
+    </div>
+
+    <div class="panel" id="panel-pages">
+      <label>Page URLs <span class="muted">one per line</span><textarea id="urls" rows="8" placeholder="https://myuni.adelaide.edu.au/courses/86391/pages/week-1"></textarea></label>
+      <p class="hint">If a page was captured in an earlier course run, its existing file is replaced, so you can re-shoot problem pages.</p>
+      <label class="check"><input type="checkbox" id="manual"> Let me check each page before it is captured</label>
+      <button class="primary" data-start="pages">Start capture</button>
+    </div>
+
+    <div class="panel" id="panel-local">
+      <label>Path to index.html<input id="indexFilePath" type="text" placeholder="./example/index.html"></label>
+      <p class="hint">Relative to the tool folder, or a full path such as /Users/you/export/index.html.</p>
+      <label>Navigation selectors <span class="muted">one per line, first match wins</span><textarea id="navSelectors" rows="4">nav a
+.menu a
+a[href]</textarea></label>
+      <label class="check"><input type="checkbox" id="localManual"> Let me check each page before it is captured</label>
+      <label>Max pages<input id="maxPages" type="number" min="1" value="50"></label>
+      <button class="primary" data-start="local">Start capture</button>
+    </div>
+
+    <details class="advanced">
+      <summary>Capture settings</summary>
+      <div class="grid">
+        <label>Viewport
+          <select id="viewport">
+            <option value="1920x1080">1920 × 1080</option>
+            <option value="1440x900">1440 × 900</option>
+            <option value="1366x768">1366 × 768</option>
+            <option value="2560x1440">2560 × 1440</option>
+          </select>
+        </label>
+        <label>Capture area <span class="muted">CSS selector, blank for whole page</span><input id="elementSelector" type="text" placeholder="#content-wrapper"></label>
+        <label>Page settle (ms)<input id="waitTime" type="number" step="500"></label>
+        <label>Media wait (ms)<input id="additionalMediaWait" type="number" step="500"></label>
+        <label>Extra wait for embeds (ms)<input id="slowIframeExtraWait" type="number" step="500"></label>
+      </div>
+    </details>
+  </section>
+
+  <!-- Run -->
+  <section id="run" class="card" hidden>
+    <div id="waitBanner" class="wait" hidden>
+      <p id="waitMessage"></p>
+      <button id="continueBtn" class="primary">Continue</button>
+    </div>
+
+    <div class="runhead">
+      <h2 id="runTitle">Running</h2>
+      <button id="cancelBtn" class="ghost">Cancel</button>
+    </div>
+    <p id="currentItem" class="muted"></p>
+    <div class="bar"><div id="barFill"></div></div>
+    <p class="stats"><span id="countText">0 of 0</span> · <span id="okText">0 captured</span></p>
+
+    <div id="doneBox" hidden>
+      <p id="doneText"></p>
+      <button id="openFolder" class="primary">Open screenshots folder</button>
+      <button id="newRun" class="ghost">Start another run</button>
+    </div>
+
+    <details open class="logbox">
+      <summary>Log</summary>
+      <pre id="log"></pre>
+    </details>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

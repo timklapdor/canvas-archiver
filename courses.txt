@@ -1,0 +1,2 @@
+# Canvas course IDs for course-screenshots.js, one per line.
+# Find the ID in the course URL: /courses/86391

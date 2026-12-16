@@ -1,0 +1,2 @@
+# Canvas page URLs for page-screenshots.js, one per line.
+# https://myuni.adelaide.edu.au/courses/86391/pages/week-1
